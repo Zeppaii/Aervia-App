@@ -5,10 +5,7 @@ import '../domain/airport.dart';
 class DemoAirports implements AirportRepository {
   const DemoAirports();
   @override
-  Future<List<Airport>> list() async => const [
-    Airport('CGK', 'Jakarta', 'Soekarno-Hatta'),
-    Airport('DPS', 'Denpasar', 'I Gusti Ngurah Rai'),
-  ];
+  Future<List<Airport>> list() async => Airport.domestic.values.toList();
 }
 
 class SupabaseAirports implements AirportRepository {

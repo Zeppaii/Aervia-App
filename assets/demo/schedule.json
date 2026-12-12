@@ -1,0 +1,226 @@
+[
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV207",
+    "origin": "CGK",
+    "destination": "DPS",
+    "minute": 435,
+    "duration": 115,
+    "price": 850000
+  },
+  {
+    "code": "NL",
+    "airline": "Nusa Lintas Indonesia",
+    "number": "NL341",
+    "origin": "CGK",
+    "destination": "DPS",
+    "minute": 600,
+    "duration": 210,
+    "price": 635000,
+    "via": "SUB",
+    "layover": 55
+  },
+  {
+    "code": "SL",
+    "airline": "Selaras Air",
+    "number": "SL511",
+    "origin": "CGK",
+    "destination": "DPS",
+    "minute": 815,
+    "duration": 105,
+    "price": 990000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV209",
+    "origin": "CGK",
+    "destination": "DPS",
+    "minute": 1080,
+    "duration": 120,
+    "price": 735000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV208",
+    "origin": "DPS",
+    "destination": "CGK",
+    "minute": 465,
+    "duration": 125,
+    "price": 810000
+  },
+  {
+    "code": "NL",
+    "airline": "Nusa Lintas Indonesia",
+    "number": "NL342",
+    "origin": "DPS",
+    "destination": "CGK",
+    "minute": 790,
+    "duration": 225,
+    "price": 610000,
+    "via": "SUB",
+    "layover": 55
+  },
+  {
+    "code": "SL",
+    "airline": "Selaras Air",
+    "number": "SL512",
+    "origin": "DPS",
+    "destination": "CGK",
+    "minute": 1020,
+    "duration": 110,
+    "price": 960000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV210",
+    "origin": "DPS",
+    "destination": "CGK",
+    "minute": 1170,
+    "duration": 120,
+    "price": 745000
+  },
+  {
+    "code": "NL",
+    "airline": "Nusa Lintas Indonesia",
+    "number": "NL125",
+    "origin": "CGK",
+    "destination": "SUB",
+    "minute": 550,
+    "duration": 90,
+    "price": 565000
+  },
+  {
+    "code": "NL",
+    "airline": "Nusa Lintas Indonesia",
+    "number": "NL126",
+    "origin": "SUB",
+    "destination": "CGK",
+    "minute": 980,
+    "duration": 95,
+    "price": 585000
+  },
+  {
+    "code": "SL",
+    "airline": "Selaras Air",
+    "number": "SL633",
+    "origin": "SUB",
+    "destination": "DPS",
+    "minute": 720,
+    "duration": 55,
+    "price": 450000
+  },
+  {
+    "code": "SL",
+    "airline": "Selaras Air",
+    "number": "SL634",
+    "origin": "DPS",
+    "destination": "SUB",
+    "minute": 915,
+    "duration": 65,
+    "price": 465000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV710",
+    "origin": "CGK",
+    "destination": "KNO",
+    "minute": 420,
+    "duration": 145,
+    "price": 965000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV711",
+    "origin": "KNO",
+    "destination": "CGK",
+    "minute": 720,
+    "duration": 150,
+    "price": 980000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV712",
+    "origin": "CGK",
+    "destination": "YIA",
+    "minute": 460,
+    "duration": 75,
+    "price": 535000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV713",
+    "origin": "YIA",
+    "destination": "CGK",
+    "minute": 760,
+    "duration": 80,
+    "price": 550000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV714",
+    "origin": "CGK",
+    "destination": "UPG",
+    "minute": 500,
+    "duration": 140,
+    "price": 925000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV715",
+    "origin": "UPG",
+    "destination": "CGK",
+    "minute": 800,
+    "duration": 145,
+    "price": 940000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV716",
+    "origin": "CGK",
+    "destination": "BPN",
+    "minute": 540,
+    "duration": 125,
+    "price": 895000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV717",
+    "origin": "BPN",
+    "destination": "CGK",
+    "minute": 840,
+    "duration": 130,
+    "price": 910000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV718",
+    "origin": "CGK",
+    "destination": "LOP",
+    "minute": 580,
+    "duration": 115,
+    "price": 745000
+  },
+  {
+    "code": "AV",
+    "airline": "Aervia Demo Air",
+    "number": "AV719",
+    "origin": "LOP",
+    "destination": "CGK",
+    "minute": 880,
+    "duration": 120,
+    "price": 760000
+  }
+]

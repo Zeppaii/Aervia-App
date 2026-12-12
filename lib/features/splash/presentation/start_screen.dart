@@ -1,98 +1,100 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/aervia_theme.dart';
-import '../../auth/domain/session_repository.dart';
+import '../../../app/theme/design_tokens.dart';
 
 class StartScreen extends StatelessWidget {
-  const StartScreen({
-    super.key,
-    required this.access,
-    this.sessionError = false,
-  });
-  final AccessState access;
-  final bool sessionError;
+  const StartScreen({super.key, required this.onReady});
+  final VoidCallback onReady;
 
   @override
-  Widget build(BuildContext context) {
-    final status = sessionError
-        ? 'Sesi belum dapat diverifikasi.'
-        : switch (access) {
-            AccessState.localDemo => 'Demo lokal',
-            AccessState.signedOut => 'Supabase · Belum masuk',
-            AccessState.signedIn => 'Supabase · Sesi aktif',
-          };
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: Aviation.navy,
-        body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [Color(0xFF193A65), Aviation.navy, Color(0xFF0C192E)],
-            ),
-          ),
-          child: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                      minWidth: constraints.maxWidth,
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Aviation.navy,
+    body: LayoutBuilder(
+      builder: (context, size) {
+        final width = size.maxWidth.clamp(0.0, 600.0);
+        return TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: Motion.of(context, const Duration(milliseconds: 1350)),
+          onEnd: () => WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) onReady();
+          }),
+          builder: (context, progress, _) {
+            final glide = Curves.easeOutCubic.transform(progress);
+            final x =
+                (size.maxWidth - width) / 2 + width * (-.48 + .69 * glide);
+            final y = size.maxHeight * (.42 - .13 * glide);
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  'assets/destinations/bali-dawn.jpg',
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                ),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x1810213b),
+                        Color(0x4610213b),
+                        Color(0xed10213b),
+                      ],
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          TweenAnimationBuilder<double>(
-                            tween: Tween(begin: 0, end: 1),
-                            duration: MediaQuery.disableAnimationsOf(context)
-                                ? Duration.zero
-                                : const Duration(milliseconds: 360),
-                            builder: (context, opacity, child) =>
-                                Opacity(opacity: opacity, child: child),
-                            child: const FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'Aervia',
-                                style: TextStyle(
-                                  color: Aviation.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 64,
-                                  letterSpacing: -4,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            status,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Aviation.sky),
-                          ),
-                          if (!sessionError &&
-                              access != AccessState.signedOut) ...[
-                            const SizedBox(height: 40),
-                            FilledButton(
-                              onPressed: () => context.goNamed('airports'),
-                              child: const Text('Lihat bandara'),
-                            ),
-                          ],
-                        ],
+                  ),
+                ),
+                Positioned(
+                  top: y + width * .16,
+                  left: x - width * .48,
+                  width: width * .58,
+                  height: 2,
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.transparent, Color(0x60ffffff)],
                       ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+                ),
+                Positioned(
+                  top: y,
+                  left: x,
+                  width: width * .73,
+                  child: Transform.rotate(
+                    angle: -.09,
+                    child: Image.asset(
+                      'assets/editorial/airliner.webp',
+                      semanticLabel: 'Pesawat penumpang Aervia',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: const Alignment(0, .32),
+                  child: SafeArea(
+                    child: Opacity(
+                      opacity: Curves.easeOut.transform(progress),
+                      child: const FittedBox(
+                        child: Text(
+                          'Aervia',
+                          style: TextStyle(
+                            fontSize: 66,
+                            letterSpacing: -4,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    ),
+  );
 }

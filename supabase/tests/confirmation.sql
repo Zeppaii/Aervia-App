@@ -24,6 +24,14 @@ insert into public.booking_baggage
 select s.booking_id,s.flight_id,2,o.id from public.booking_segments s join public.baggage_options o using(flight_id)
 where s.booking_id='30000000-0000-4000-8000-000000000001' and s.leg=2 and o.kilograms=10;
 
+-- Inject a late failure in this rollback-only fixture, after claims and reference generation.
+create function pg_temp.reject_test_receipt() returns trigger language plpgsql as $$
+begin
+ if new.request_id='60000000-0000-4000-8000-000000000001' then raise exception 'Fixture receipt failure'; end if;
+ return new;
+end $$;
+create trigger reject_test_receipt before update of receipt on public.payment_attempts
+ for each row execute function pg_temp.reject_test_receipt();
 set local role authenticated;
 select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',true);
 do $$
@@ -44,10 +52,35 @@ begin
  end;
  perform public.confirm_demo_payment(b,k,total,false);
  perform public.confirm_demo_payment(b,k,total,false);
+ begin
+   perform public.confirm_demo_payment(b,'60000000-0000-4000-8000-000000000001',total,true);
+   raise exception 'Late failure ignored';
+ exception when raise_exception then if sqlerrm <> 'Fixture receipt failure' then raise; end if;
+ end;
+ if (select count(*) from public.payment_attempts where booking_id=b)<>1 or
+   exists(select from public.bookings where id=b and booking_reference is not null)
+   then raise exception 'Partial confirmation survived rollback'; end if;
  if (select status from public.bookings where id=b) <> 'payment_failed' or exists
    (select 1 from public.booking_seats where booking_id=b and claimed) then raise exception 'Failure claimed seats'; end if;
- perform public.confirm_demo_payment(b,good,total,true);
- perform public.confirm_demo_payment(b,good,total,true);
+ begin
+   perform public.confirm_demo_payment(b,good,total,true,'wallet',7);
+   raise exception 'Stale revision accepted';
+ exception when raise_exception then if sqlerrm <> 'Draft changed' then raise; end if;
+ end;
+ perform public.confirm_demo_payment(b,good,total,true,'wallet',0);
+ perform public.confirm_demo_payment(b,good,total,true,'wallet',0);
+ if not exists(select from public.payment_attempts where request_id=good and receipt->>'method'='wallet'
+   and receipt#>>'{legs,0,people,0,seat}'='1A' and receipt#>>'{legs,1,people,1,name}'='Demo Two'
+   and receipt#>>'{legs,1,people,1,kg}'='10' and (receipt->>'total')::bigint=total
+   and (receipt#>>'{price,base}')::bigint=3400000 and (receipt#>>'{price,fees}')::bigint=300000
+   and (receipt#>>'{price,seats}')::bigint=160000 and (receipt#>>'{price,bags}')::bigint=150000
+   and (receipt#>>'{legs,0,departUtc}')::timestamptz is not null
+   and receipt->>'reference'=(select booking_reference from public.bookings where id=b)) then raise exception 'Invalid receipt'; end if;
+ begin
+   perform public.confirm_demo_payment(b,gen_random_uuid(),total,true);
+   raise exception 'Closed draft confirmed twice';
+ exception when raise_exception then if sqlerrm <> 'Booking is closed' then raise; end if;
+ end;
  if (select count(*) from public.payment_attempts where booking_id=b) <> 2
    or (select count(*) from public.booking_seats where booking_id=b and claimed) <> 2
    or (select status from public.bookings where id=b) <> 'confirmed'

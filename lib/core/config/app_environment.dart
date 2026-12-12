@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 enum BackendMode { demo, supabase }
 
 class AppEnvironment {
@@ -10,6 +12,20 @@ class AppEnvironment {
   final String url;
   final String publishableKey;
 
+  bool get _clientKey {
+    if (publishableKey.startsWith('sb_publishable_')) return true;
+    final parts = publishableKey.split('.');
+    if (parts.length != 3 || parts.any((p) => p.isEmpty)) return false;
+    try {
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+      );
+      return payload is Map && payload['role'] == 'anon';
+    } on FormatException {
+      return false;
+    }
+  }
+
   BackendMode get mode {
     if (url.isEmpty && publishableKey.isEmpty) return BackendMode.demo;
     final uri = Uri.tryParse(url);
@@ -18,7 +34,7 @@ class AppEnvironment {
         uri.host.isEmpty ||
         uri.userInfo.isNotEmpty ||
         (uri.scheme != 'https' && !(local && uri.scheme == 'http')) ||
-        !publishableKey.startsWith('sb_publishable_')) {
+        !_clientKey) {
       throw const FormatException('Periksa URL dan publishable key Supabase.');
     }
     return BackendMode.supabase;

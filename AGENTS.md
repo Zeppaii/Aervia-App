@@ -17,3 +17,15 @@ Use the two Skyward references for composition, hierarchy, ticket components and
 - Payment submission requires the signed-in owner, server repricing, an idempotency key and a single transaction. Show confirmation only after the persisted result. Never store raw payment credentials.
 - Maintain versioned, forward migrations and repeatable demo seeds. Run database verification only on isolated local data. Keep client keys public in nature and private local configuration out of Git.
 - Run pub get after dependency changes, format Dart, run static analysis and tests, and verify startup on supported devices. Report exact blockers and update the phase table. Keep dependencies and code generation minimal.
+
+## Design system
+
+Read docs/DESIGN_SYSTEM.md before UI work. Reuse the components in lib/core/design, use semantic theme roles from lib/app/theme, and keep feature state and price calculation outside presentation components. Pass a meaningful caption to sample tickets. Respect reduced motion, larger text and safe areas. New components should have a working specimen in the debug-only studio and focused interaction tests.
+
+## Final verification
+
+Use the first-launch journey in `test/final_journey_test.dart` for changes crossing search, checkout and Trips. Keep the final screenshot mappings in `tool/collect_final_review.py` aligned with Flutter renderer capture names. Record browser viewport, renderer and native-device results separately in the QA report.
+
+## Identity and cancellation
+
+Use Supabase Auth's PKCE callbacks for connected accounts. Keep provider secrets on the server. Exercise email, Google and phone delivery separately from SDK fixtures. Recheck owner changes before presenting private asynchronous results. Apply cancellation only through the owner-scoped RPC or the serialized local repository. Run the disposable SQL suite including concurrent cancellation, rollback and seat reuse on changes to these paths.
