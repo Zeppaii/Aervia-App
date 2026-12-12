@@ -45,7 +45,7 @@ These are actual Flutter renders at 390 × 844 logical pixels using local demo d
 The local demo runs without backend credentials. The verified toolchain used Flutter 3.47.6 and Dart 3.13.5. Install Flutter and the SDK for your target platform, then run the following commands.
 
 ```sh
-git clone https://github.com/ahmadrifai2413-del/Aervia-App.git
+git clone https://github.com/Zeppaii/Aervia-App.git
 cd Aervia-App
 flutter pub get
 flutter devices
